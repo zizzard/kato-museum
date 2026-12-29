@@ -1,1 +1,0 @@
-var e=new Set([`any`,`slot1`,`slot2`,`slot3`,`slot4`,`slot5`]);function t(t){return t&&e.has(t)?t:`any`}export{t};
