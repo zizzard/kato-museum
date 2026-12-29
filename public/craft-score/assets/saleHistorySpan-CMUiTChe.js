@@ -1,0 +1,1 @@
+function e(e){let t=(e??[]).map(e=>new Date(e.sold_timestamp).getTime()).filter(e=>!Number.isNaN(e));if(!t.length)return null;let n=e=>new Date(e).toLocaleDateString(void 0,{month:`short`,year:`numeric`}),r=n(Math.min(...t)),i=n(Math.max(...t));return r===i?r:`${r} – ${i}`}export{e as t};

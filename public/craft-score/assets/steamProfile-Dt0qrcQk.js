@@ -1,0 +1,1 @@
+function e(e){return`https://steamcommunity.com/profiles/${encodeURIComponent(e)}`}function t(e){return`https://csfloat.com/stall/${encodeURIComponent(e)}`}export{e as n,t};

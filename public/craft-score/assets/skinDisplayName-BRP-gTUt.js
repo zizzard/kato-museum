@@ -1,0 +1,1 @@
+function e(e){return e.skin_display_name?.trim()||e.skin_name}function t(t){return e(t)}export{t};

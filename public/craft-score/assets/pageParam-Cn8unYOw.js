@@ -1,0 +1,1 @@
+function e(e){if(!e)return 1;let t=Number.parseInt(e,10);return Number.isFinite(t)&&t>=1?t:1}function t(t,n){let r=e(t),i=Math.max(1,Math.floor(n)||1);return r>i?i:t!==null&&t!==String(r)?r:null}export{e as n,t};

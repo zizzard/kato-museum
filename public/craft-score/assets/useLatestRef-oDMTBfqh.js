@@ -1,0 +1,1 @@
+import{p as e,u as t}from"./jsx-runtime-De-nRLji.js";var n=e(t(),1);function r(e){let t=(0,n.useRef)(e);return(0,n.useLayoutEffect)(()=>{t.current=e}),t}export{r as t};

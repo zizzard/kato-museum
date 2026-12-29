@@ -1,0 +1,1 @@
+function e(e){if(!e?.trim())return;let t=Number.parseInt(e,10);return Number.isFinite(t)&&t>=0?t:void 0}function t(t,n){let r=e(t),i=e(n);return{...r===void 0?{}:{pattern_min:r},...i===void 0?{}:{pattern_max:i}}}export{t};

@@ -1,0 +1,1 @@
+var e=[{id:`all`,label:`All`},{id:`weapon`,label:`Weapon`},{id:`sticker`,label:`Sticker`},{id:`knife`,label:`Knife`},{id:`glove`,label:`Glove`}].filter(e=>e.id!==`sticker`);function t(e){return e===`weapon`||e===`sticker`||e===`knife`||e===`glove`?e:`all`}export{t as n,e as t};

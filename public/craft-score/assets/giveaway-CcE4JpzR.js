@@ -1,0 +1,1 @@
+var e={standard:`Standard`,premium:`Premium`,unlimited:`Unlimited`};export{e as t};

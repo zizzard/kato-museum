@@ -1,0 +1,1 @@
+function e({visibleCount:e,fetchPending:t,authLoading:n=!1,enabled:r=!0,suppressEmpty:i=!1}){return{showSpinner:n||r&&e===0&&t,showEmpty:!n&&r&&!t&&e===0&&!i}}export{e as t};
