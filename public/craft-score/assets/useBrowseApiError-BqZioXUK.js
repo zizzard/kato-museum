@@ -1,0 +1,1 @@
+import{p as e,u as t}from"./jsx-runtime-De-nRLji.js";import{t as n}from"./useApiError-C-qvcz3R.js";var r=e(t(),1);function i(e){let{handleError:t,...i}=n(),a=(0,r.useCallback)(n=>{e(),t(n)},[e,t]);return{...i,handleError:t,handleBrowseError:a}}export{i as t};
