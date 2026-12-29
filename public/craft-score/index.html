@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kato 2014 museum by craft score</title>
+<meta name="claude:search" content="A preview of the skinsales.gg Kato 2014 museum with every 4x Katowice 2014 sticker craft re-ranked by a 0 to 100 craft score instead of float. Filter by team logo, Holo or Paper, StatTrak and skin, and page through dark museum cards with each craft's render, float bar, sticker tray, new rank and score.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--page:#0e0e0e;--panel:#141515;--sunken:#101111;--nested:#1c1e1e;--line:rgba(235,255,243,.06);--line2:rgba(235,255,243,.14);--ink:#ececec;--ink2:#a5a5a5;--ink3:#868686;--mute:#5f6161;--green:#00ca6f;--green-bg:rgba(0,202,111,.08);--gold:#f0b254;--red:#ff5c72;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;--sans:"IBM Plex Sans",system-ui,sans-serif;--wear:linear-gradient(90deg,#3da06c 0 7%,#7fa83f 7% 15%,#bf9b30 15% 38%,#c07038 38% 45%,#bf4a4a 45% 100%)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--page);color:var(--ink);font:14px/1.5 var(--sans);overflow-x:clip}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:none;box-shadow:0 0 0 2px var(--page),0 0 0 4px var(--green)}
+nav.top{background:var(--panel);border-bottom:1px solid var(--line)}
+.bar{max-width:1440px;margin:0 auto;padding:16px 36px;display:flex;align-items:center;gap:28px;flex-wrap:wrap}
+.logo{font:600 24px var(--sans);letter-spacing:-.02em}.logo span{color:var(--green)}
+.links{display:flex;gap:18px;font:500 14px var(--mono);text-transform:uppercase;letter-spacing:.04em;color:var(--ink3)}
+.links b{color:var(--ink);font-weight:500;border-bottom:2px solid var(--green);padding-bottom:6px}
+.sub{border-bottom:1px solid var(--line)}
+.sub .bar{padding:8px 36px;gap:18px;font:500 13px var(--mono);text-transform:uppercase;letter-spacing:.04em;color:var(--ink3)}
+.sub .bar b{color:var(--ink);font-weight:600}
+.pill{margin-left:auto;color:var(--gold);border:1px solid rgba(240,178,84,.35);border-radius:999px;padding:2px 10px;text-transform:none;letter-spacing:0}
+.layout{max-width:1440px;margin:0 auto;padding:20px 36px;display:grid;grid-template-columns:316px minmax(0,1fr);gap:56px;align-items:start}
+@media(max-width:960px){.layout{grid-template-columns:minmax(0,1fr);gap:20px;padding:16px}.bar,.sub .bar{padding-inline:16px}}
+aside{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:20px 18px;display:flex;flex-direction:column;gap:22px;position:sticky;top:16px}
+@media(max-width:960px){aside{position:static}}
+.h{font:500 13px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--ink2);margin:0 0 10px}
+input[type=search]{width:100%;background:var(--sunken);border:1px solid var(--line2);border-radius:5px;padding:10px 12px;min-height:40px;font:13px var(--mono)}
+input::placeholder{color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+.seg{display:grid;gap:10px}.seg.two{grid-template-columns:1fr 1fr}
+.opt{background:var(--sunken);border:1px solid transparent;border-radius:5px;min-height:38px;padding:6px 8px;font:500 14px var(--mono);color:var(--ink2);cursor:pointer}
+.opt[aria-pressed=true]{background:var(--green-bg);border-color:var(--green);color:var(--green)}
+.full{grid-column:1/-1}
+.teams{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.teams .opt{aspect-ratio:1;padding:4px;display:flex;align-items:center;justify-content:center}
+.teams .opt i{display:block;width:100%;aspect-ratio:1;background-repeat:no-repeat}
+.teams .opt span{font-size:10px;line-height:1.1;text-align:center}
+main{display:flex;flex-direction:column;gap:20px}
+.head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.head p{margin:0;color:var(--ink2);max-width:68ch;font-size:13px}
+.sort{background:var(--panel);border:1px solid var(--line2);border-radius:5px;padding:10px 16px;font:500 14px var(--mono);white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:24px 40px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
+.ch{display:flex;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--line);font:500 13px var(--mono);color:var(--ink2)}
+.ch .t{text-transform:uppercase;letter-spacing:.04em;color:var(--ink)}
+.tt{padding:14px 14px 10px}
+.name{font:600 17px/1.3 var(--sans);margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.var{color:var(--ink);font-size:14px}.var .st{color:var(--gold);font-weight:500}.var .sv{color:#ffd700;font-weight:500}.var i{font-style:normal;color:var(--mute);margin:0 6px}
+.well{margin:0 14px;height:222px;background:var(--sunken);border:1px solid rgba(235,255,243,.03);border-radius:5px;box-shadow:inset 0 1px 6px rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.well .spr{width:100%;aspect-ratio:500/220;max-height:100%;background-size:400% 600%;background-repeat:no-repeat}
+.well span{font:12px var(--mono);color:var(--mute)}
+.fl{display:flex;align-items:center;gap:10px;padding:12px 14px 4px}
+.track{flex:1;position:relative;height:4px;border-radius:2px;background:var(--nested)}
+.track::before{content:"";position:absolute;inset:0;width:80%;border-radius:2px;background:var(--wear);opacity:.8}
+.track b{position:absolute;top:-5px;width:2px;height:14px;background:var(--ink);border-radius:1px}
+.fl span{font:14px var(--mono);color:var(--ink2)}
+dl{margin:0;padding:8px 14px 4px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px 12px}
+dt{color:var(--ink2)}dd{margin:0;text-align:right;font:600 14px var(--mono)}
+.up{color:var(--green)}.down{color:var(--red)}.same{color:var(--ink3)}.gold{color:var(--gold)}
+.tray{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;padding:12px 14px 16px}
+.sock{display:flex;flex-direction:column;align-items:center;gap:4px}
+.sock div{position:relative;width:100%;aspect-ratio:1;background:var(--sunken);border:1px solid var(--line);border-radius:5px;display:flex;align-items:center;justify-content:center}
+.sock div.empty{border-style:dashed}
+.sock i{display:block;width:84%;aspect-ratio:1;background-repeat:no-repeat}
+.sock small{position:absolute;right:4px;bottom:1px;font:11px var(--mono);color:var(--ink3)}
+.sock em{font:12px var(--mono);font-style:normal;color:var(--ink3)}
+.pager{display:flex;justify-content:center;align-items:center;gap:28px;padding:8px 0 24px;font:15px var(--mono)}
+.pager button{background:var(--panel);border:1px solid var(--line2);border-radius:5px;padding:10px 20px;min-height:44px;cursor:pointer;font:500 15px var(--sans)}
+.pager button:disabled{opacity:.4;cursor:default}
+.empty-msg,.load{color:var(--ink3);padding:40px 0;text-align:center;font-family:var(--mono)}
+footer{max-width:1440px;margin:0 auto;padding:8px 36px 40px;color:var(--ink3);font-size:13px;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+footer h2{font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--ink2);margin:0 0 4px}
+footer p{margin:0}
+</style>
+</head>
+<body>
+<nav class="top"><div class="bar">
+  <div class="logo">skinsales<span>.gg</span></div>
+  <div class="links"><span>Sales</span><span>Listings</span><b>Museum</b><span>Sellers</span></div>
+</div></nav>
+<div class="sub"><div class="bar"><b>Kato Museum</b><span>Kato Leaderboard</span><span>User Showcase</span><span class="pill">Craft score preview · not live on the site</span></div></div>
+
+<div class="layout">
+  <aside aria-label="Filters">
+    <div><p class="h">Search</p><input id="q" type="search" placeholder="Weapon or skin" aria-label="Weapon or skin"></div>
+    <div><p class="h">Finish</p><div class="seg two" role="group" aria-label="Sticker finish">
+      <button type="button" class="opt" data-k="finish" data-v="holo" aria-pressed="true">Holo</button>
+      <button type="button" class="opt" data-k="finish" data-v="paper" aria-pressed="false">Paper</button>
+    </div></div>
+    <div><p class="h">Variant</p><div class="seg two" role="group" aria-label="Variant">
+      <button type="button" class="opt full" data-k="variant" data-v="all" aria-pressed="true">All</button>
+      <button type="button" class="opt" data-k="variant" data-v="normal" aria-pressed="false">Normal</button>
+      <button type="button" class="opt" data-k="variant" data-v="st" aria-pressed="false">StatTrak</button>
+    </div></div>
+    <div><p class="h">Sticker</p><div class="teams" id="teams" role="group" aria-label="Katowice 2014 team"></div></div>
+  </aside>
+
+  <main>
+    <div class="head">
+      <p>Ranked by craft score instead of lowest float. The score (0–100) estimates what the stickers should add to a sale, learned from about 10,000 real craft sales. Within a team the four stickers match, so skin, float, scrapes and StatTrak decide the order.</p>
+      <div class="sort">Craft score</div>
+    </div>
+    <div id="cards"><p class="load">Loading the museum…</p></div>
+    <div class="pager" id="pager" hidden>
+      <button type="button" id="prev">Previous</button>
+      <span id="page"></span>
+      <button type="button" id="next">Next</button>
+    </div>
+  </main>
+</div>
+
+<footer>
+  <div><h2>Score scale</h2><p>Each +25 points means ten times more expected sticker value: 25 ≈ $100, 50 ≈ $1,000, 75 ≈ $10,000, 100 ≈ $100,000.</p></div>
+  <div><h2>Vs. float rank</h2><p>How many places a craft moved compared with today's museum order, which is by float alone. Green moved up, red moved down.</p></div>
+  <div><h2>Not scored</h2><p>A few crafts have a fifth sticker with no price yet. They sit at the end of their team without a score.</p></div>
+</footer>
+
+<script>
+{
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const RARITY = { Classified: '#d32ce6', Covert: '#eb4b4b', Extraordinary: '#eb4b4b', 'Mil-Spec Grade': '#4b69ff', Restricted: '#8847ff', 'Industrial Grade': '#5e98d9', 'Consumer Grade': '#b0c3d9', Contraband: '#e4ae39' };
+  const WEAR = { FN: 'Factory New', MW: 'Minimal Wear', FT: 'Field-Tested', WW: 'Well-Worn', BS: 'Battle-Scarred' };
+  const PER = 24;
+  const st = { finish: 'holo', variant: 'all', team: 'Titan', q: '', page: 1 };
+  let rows = [], logos = {}, stk = { cols: 1, rows: 1, cells: {} };
+  function stkStyle(id) {
+    const i = stk.cells[id];
+    if (i === undefined) return null;
+    const c = i % stk.cols, r = Math.floor(i / stk.cols);
+    return `background-image:url(stickers.webp);background-size:${stk.cols * 100}% ${stk.rows * 100}%;background-position:${stk.cols > 1 ? (c / (stk.cols - 1)) * 100 : 0}% ${stk.rows > 1 ? (r / (stk.rows - 1)) * 100 : 0}%`;
+  }
+
+  function parseCSV(text) {
+    const out = []; let row = [], cell = '', q = false;
+    for (let i = 0; i < text.length; i++) {
+      const c = text[i];
+      if (q) { if (c === '"') { if (text[i + 1] === '"') { cell += '"'; i++; } else q = false; } else cell += c; }
+      else if (c === '"') q = true;
+      else if (c === ',') { row.push(cell); cell = ''; }
+      else if (c === '\n') { row.push(cell); out.push(row); row = []; cell = ''; }
+      else if (c !== '\r') cell += c;
+    }
+    if (cell || row.length) { row.push(cell); out.push(row); }
+    const head = out.shift();
+    return out.filter((r) => r.length === head.length).map((r) => Object.fromEntries(head.map((h, i) => [h, r[i]])));
+  }
+
+  function moveCell(r) {
+    if (!r.score_rank) return '<span class="same">–</span>';
+    const d = (+r.float_rank_today) - (+r.score_rank);
+    if (d > 0) return `<span class="up">▲ ${d}</span>`;
+    if (d < 0) return `<span class="down">▼ ${-d}</span>`;
+    return '<span class="same">same</span>';
+  }
+
+  function tray(r) {
+    const ids = r.stickers ? r.stickers.split(' ') : [];
+    let html = '';
+    for (let i = 0; i < 5; i++) {
+      const id = ids[i];
+      html += id
+        ? `<div class="sock"><div>${stkStyle(id) ? `<i style="${stkStyle(id)}"></i>` : ''}<small>${i + 1}</small></div><em>–</em></div>`
+        : '<div class="sock"><div class="empty"></div><em>–</em></div>';
+    }
+    return `<div class="tray">${html}</div>`;
+  }
+
+  function card(r) {
+    const s = r.score === '' ? null : +r.score;
+    const color = RARITY[r.rarity] || 'var(--ink)';
+    const variant = [r.stattrak ? '<span class="st">StatTrak</span>' : '', r.souvenir ? '<span class="sv">Souvenir</span>' : '', esc(WEAR[r.wear] || r.wear)].filter(Boolean).join('<i>|</i>');
+    const f = +r.float;
+    const cell = r.cell === '' ? null : +r.cell;
+    const img = r.sprite && cell !== null
+      ? `<div class="spr" role="img" aria-label="${esc(r.skin)}" style="background-image:url(spr/${esc(r.sprite)}.webp);background-position:${(cell % 4) / 3 * 100}% ${Math.floor(cell / 4) / 5 * 100}%"></div>`
+      : '<span>No render yet</span>';
+    return `<article class="card">
+      <div class="ch"><span class="t">${esc(r.team)} ${r.finish === 'holo' ? 'Holo' : 'Paper'}</span><span>${r.score_rank ? 'Rank #' + esc(r.score_rank) : 'Unranked'}</span></div>
+      <div class="tt"><h3 class="name" style="color:${color}" title="${esc(r.skin)}">${esc(r.skin)}</h3><div class="var">${variant}</div></div>
+      <div class="well">${img}</div>
+      <div class="fl"><div class="track" aria-hidden="true"><b style="left:calc(${Math.min(100, f * 100).toFixed(2)}% - 1px)"></b></div><span>${esc(f.toFixed(8))}</span></div>
+      <dl>
+        <dt>Craft score</dt><dd>${s === null ? `<span class="same">${esc(r.not_scored_reason || 'not scored')}</span>` : `${s} / 100`}</dd>
+        <dt>Float rank</dt><dd>#${esc(r.float_rank_today)}</dd>
+        <dt>Vs. float rank</dt><dd>${moveCell(r)}</dd>
+        <dt>Paint seed</dt><dd>${esc(r.seed || '–')}</dd>
+        ${r.main_stickers_scraped ? '<dt>Stickers</dt><dd class="gold">Scraped</dd>' : ''}
+      </dl>
+      ${tray(r)}
+    </article>`;
+  }
+
+  function filtered() {
+    const q = st.q.trim().toLowerCase();
+    return rows.filter((r) => r.team === st.team && r.finish === st.finish
+      && (st.variant === 'all' || (st.variant === 'st' ? !!r.stattrak : !r.stattrak))
+      && (!q || r.skin.toLowerCase().includes(q)));
+  }
+
+  function drawTeams() {
+    const teams = [...new Set(rows.map((r) => r.team))].sort((a, b) => a.localeCompare(b, 'en', { sensitivity: 'base' }));
+    $('teams').innerHTML = teams.map((x) => {
+      const id = logos[x + '|' + st.finish];
+      const inner = id && stkStyle(id) ? `<i style="${stkStyle(id)}"></i>` : `<span>${esc(x)}</span>`;
+      return `<button type="button" class="opt" data-k="team" data-v="${esc(x)}" aria-pressed="${x === st.team}" aria-label="${esc(x)}" title="${esc(x)}">${inner}</button>`;
+    }).join('');
+  }
+
+  function render() {
+    const list = filtered();
+    const pages = Math.max(1, Math.ceil(list.length / PER));
+    st.page = Math.min(st.page, pages);
+    if (!list.length) { $('cards').innerHTML = '<p class="empty-msg">No crafts match these filters.</p>'; $('pager').hidden = true; return; }
+    $('cards').innerHTML = `<div class="grid">${list.slice((st.page - 1) * PER, st.page * PER).map(card).join('')}</div>`;
+    $('pager').hidden = pages < 2;
+    $('page').textContent = `Page ${st.page} of ${pages} (${list.length} crafts)`;
+    $('prev').disabled = st.page <= 1;
+    $('next').disabled = st.page >= pages;
+  }
+
+  function press(k, v) {
+    st[k] = v; st.page = 1;
+    if (k === 'finish') drawTeams();
+    for (const b of document.querySelectorAll(`[data-k="${k}"]`)) b.setAttribute('aria-pressed', String(b.dataset.v === v));
+    render();
+  }
+
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-k]');
+    if (b) press(b.dataset.k, b.dataset.v);
+  });
+  $('q').addEventListener('input', () => { st.q = $('q').value; st.page = 1; render(); });
+  $('prev').addEventListener('click', () => { st.page--; render(); scrollTo({ top: 0 }); });
+  $('next').addEventListener('click', () => { st.page++; render(); scrollTo({ top: 0 }); });
+
+  Promise.all([fetch('museum.csv').then((r) => r.text()), fetch('stickers.json').then((r) => r.json()).catch(() => null)]).then(([t, sj]) => {
+    if (sj) stk = sj;
+    rows = parseCSV(t);
+    const counts = {};
+    for (const r of rows) {
+      const id = (r.stickers || '').split(' ')[0];
+      if (!id) continue;
+      const k = r.team + '|' + r.finish;
+      counts[k] = counts[k] || {};
+      counts[k][id] = (counts[k][id] || 0) + 1;
+    }
+    for (const [k, c] of Object.entries(counts)) logos[k] = Object.entries(c).sort((a, b) => b[1] - a[1])[0][0];
+    if (!rows.some((r) => r.team === st.team)) st.team = rows[0]?.team;
+    drawTeams();
+    render();
+  }).catch(() => { $('cards').innerHTML = '<p class="empty-msg">The museum failed to load. Reload the page to try again.</p>'; });
+}
+</script>
+</body>
+</html>
