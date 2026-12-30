@@ -1,0 +1,1 @@
+function e(e){return e.replace(/^Sticker \|\s*/i,``).trim()}export{e as t};

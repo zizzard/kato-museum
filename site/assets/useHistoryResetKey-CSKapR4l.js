@@ -1,0 +1,1 @@
+import{p as e,u as t}from"./jsx-runtime-De-nRLji.js";import{c as n,u as r}from"./chunk-BV7QT456-DzsPCti_.js";var i=e(t(),1);function a(){let e=n(),t=r(),[a,o]=(0,i.useState)({locationKey:e.key,count:0});return a.locationKey!==e.key&&o({locationKey:e.key,count:a.count+ +(t===`POP`)}),a.count}export{a as t};
