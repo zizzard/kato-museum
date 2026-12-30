@@ -1,0 +1,1 @@
+/* empty css               */import{t as e}from"./vendor-lE2R8V0f.js";var t=e();function n({variant:e,children:n,className:r}){let i=e===`error`?`alert`:`status`,a=[`alert`,`alert--${e}`,r].filter(Boolean).join(` `);return(0,t.jsx)(`div`,{className:a,role:i,children:n})}export{n as t};

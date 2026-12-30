@@ -1,1 +1,0 @@
-import{t as e}from"./jsx-runtime-De-nRLji.js";/* empty css               */var t=e();function n({variant:e,children:n,className:r}){let i=e===`error`?`alert`:`status`,a=[`alert`,`alert--${e}`,r].filter(Boolean).join(` `);return(0,t.jsx)(`div`,{className:a,role:i,children:n})}export{n as t};

@@ -1,0 +1,1 @@
+import{r as e}from"./rolldown-runtime-hePW80VL.js";import{_ as t,d as n,l as r}from"./vendor-lE2R8V0f.js";var i=e(t(),1);function a(){let e=r(),t=n(),[a,o]=(0,i.useState)({locationKey:e.key,count:0});return a.locationKey!==e.key&&o({locationKey:e.key,count:a.count+ +(t===`POP`)}),a.count}export{a as t};

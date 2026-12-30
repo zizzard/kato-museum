@@ -1,1 +1,0 @@
-var e=[`page`,`sort`];function t(t,n=e){for(let[e,r]of t)if(!n.includes(e)&&r.trim()!==``)return!0;return!1}function n(e){let t=e?.trim();if(!t||!/^\d+$/.test(t))return null;let n=Number(t);return Number.isSafeInteger(n)?n:null}export{n,t};

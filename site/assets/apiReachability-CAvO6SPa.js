@@ -1,1 +1,0 @@
-var e=new Set;function t(t){return e.add(t),()=>{e.delete(t)}}function n(){for(let t of[...e])t()}function r(e){if(!(e instanceof Error))return!1;let t=e.message.toLowerCase();return e.name===`TypeError`&&t.includes(`failed to fetch`)||t.includes(`networkerror`)||t.includes(`network request failed`)||t.includes(`load failed`)}function i(e){r(e)&&n()}export{t as n,i as r,r as t};
