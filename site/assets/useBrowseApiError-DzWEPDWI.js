@@ -1,0 +1,1 @@
+import{r as e}from"./rolldown-runtime-hePW80VL.js";import{_ as t}from"./vendor-lE2R8V0f.js";import{t as n}from"./useApiError-BElkDVcb.js";var r=e(t(),1);function i(e){let{handleError:t,...i}=n(),a=(0,r.useCallback)(n=>{e(),t(n)},[e,t]);return{...i,handleError:t,handleBrowseError:a}}export{i as t};
