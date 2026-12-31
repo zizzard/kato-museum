@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta name="robots" content="noindex, nofollow">
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/logo.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#0e0e0e" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>skinsales.gg</title>
+    <!-- Default link-embed tags. functions/_middleware.ts replaces them for
+         shared item, sticker and seller links (EMBED-1). -->
+    <meta name="description" content="Real CS2 skin sale prices, patterns and ranked floats from every major marketplace." />
+    <meta property="og:site_name" content="skinsales.gg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="skinsales.gg" />
+    <meta property="og:description" content="Real CS2 skin sale prices, patterns and ranked floats from every major marketplace." />
+    <meta property="og:image" content="https://skinsales.gg/og-default.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://skinsales.gg/og-default.png" />
+    <!-- The API preconnect and the /auth/me preload are injected at build time
+         for the build's own API (prod, demo or local): vite-plugins/apiResourceHints.ts.
+         Image hosts: -->
+    <link rel="dns-prefetch" href="https://s.csfloat.com" />
+    <link rel="dns-prefetch" href="https://img.medalbot.cc" />
+    <link rel="dns-prefetch" href="https://community.akamai.steamstatic.com" />
+    <link rel="dns-prefetch" href="https://cdn.steamstatic.com" />
+    <script>
+      (function () {
+        var ua = navigator.userAgent;
+        var ios =
+          /iPad|iPhone|iPod/i.test(ua) ||
+          (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+        if (ios) {
+          var meta = document.querySelector('meta[name="viewport"]');
+          if (meta && meta.content.indexOf("maximum-scale") < 0) {
+            meta.content = meta.content + ", maximum-scale=1";
+          }
+        }
+      })();
+    </script>
+    <script>
+      (function () {
+        try {
+          var KEY = "skinsales-theme";
+          var stored = localStorage.getItem(KEY);
+          var theme =
+            stored === "light" || stored === "dark" ? stored : "dark";
+          document.documentElement.setAttribute("data-theme", theme);
+        } catch (e) {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      })();
+    </script>
+    <script type="module" crossorigin src="/assets/index-CqX-aAFQ.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-hePW80VL.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-lE2R8V0f.js">
+    <link rel="stylesheet" crossorigin href="/assets/styles-kloPVM2b.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
