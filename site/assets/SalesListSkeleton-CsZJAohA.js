@@ -1,1 +1,0 @@
-import{t as e}from"./vendor-lE2R8V0f.js";import{t}from"./SalesCardSkeleton-BImHdG9y.js";var n=e();function r({count:e=24,label:r=`Loading results`,variant:i=`craft`}){return(0,n.jsx)(`div`,{className:`sales-container sales-list-skeleton`,role:`status`,"aria-busy":`true`,"aria-label":r,children:Array.from({length:e},(e,r)=>(0,n.jsx)(t,{variant:i},r))})}export{r as t};
